@@ -1,0 +1,28 @@
+body { min-height: 100dvh; touch-action: manipulation; }
+#app { min-height: 100dvh; max-width: 34rem; margin: 0 auto; display: flex; flex-direction: column; padding: max(1rem, env(safe-area-inset-top)) 1.1rem max(1.2rem, env(safe-area-inset-bottom)); }
+.center { flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 1.1rem; }
+.center h1 { font-size: clamp(2.6rem, 13vw, 4rem); }
+.center p { font-size: 1.2rem; color: var(--dim); }
+form { display: grid; gap: 1.2rem; margin-top: .8rem; }
+form input { font-size: 1.4rem !important; min-height: 3.4rem !important; }
+#code { text-transform: uppercase; letter-spacing: .2em; font-weight: 700; }
+.btn-big { min-height: 3.8rem; font-size: 1.35rem; width: 100%; }
+.me { display: flex; align-items: baseline; gap: .8rem; font-weight: 600; padding-bottom: .7rem; border-bottom: 1.5px solid rgb(180 198 255 / .25); }
+.me .name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 1.15rem; }
+.me .streak { color: var(--amber); }
+.me .score { font: 600 1.7rem/1 var(--display); }
+.meta { display: flex; justify-content: space-between; margin: .9rem 0 .5rem; color: var(--dim); font-weight: 600; }
+.timebar { height: 5px; border-radius: 5px; background: rgb(180 198 255 / .18); overflow: hidden; }
+.timebar i { display: block; height: 100%; width: calc(var(--left, 0) * 100%); background: var(--amber); }
+.choices { flex: 1; display: grid; grid-auto-rows: 1fr; gap: .75rem; margin: 1rem 0; max-height: 30rem; }
+.choice { width: 100%; font-size: 1.35rem; font-weight: 600; --cut: 1.15em; touch-action: manipulation; }
+.choice .lozenge-in { min-height: 4.2rem; }
+.choice:disabled:not(.is-wrong) { color: var(--ink); }
+.choice.is-selected, .choice.is-correct { color: #1c0f00 !important; }
+.result { display: grid; gap: .2rem; margin: 1rem 0 0; }
+.result strong { font: 600 2.6rem/1 var(--display); }
+.result.hit strong { color: var(--green); }
+.result.miss strong { color: var(--red); }
+.foot { min-height: 3.8rem; display: grid; align-items: center; text-align: center; font-weight: 600; color: var(--dim); }
+.big { font: 600 clamp(5rem, 32vw, 9rem)/.85 var(--display); color: var(--amber); }
+#net { position: fixed; inset: auto 0 0; padding: .8rem 1rem max(.8rem, env(safe-area-inset-bottom)); text-align: center; font-weight: 600; background: #4a1020; border-top: 2px solid var(--red); }

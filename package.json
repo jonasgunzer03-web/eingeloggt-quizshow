@@ -1,0 +1,11 @@
+{
+  "name": "eingeloggt-quizshow",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Quizshow für eine Gruppe: Fragen auf dem großen Bildschirm, Antworten auf den Handys.",
+  "scripts": {
+    "start": "python3 -m http.server 8080",
+    "test": "node --test tests/*.test.js"
+  }
+}

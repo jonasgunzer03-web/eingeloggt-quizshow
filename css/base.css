@@ -1,0 +1,92 @@
+@font-face { font-family: 'Barlow SC'; src: url('../fonts/barlow-semi-condensed-latin-500-normal.woff2') format('woff2'); font-weight: 500; font-display: swap; }
+@font-face { font-family: 'Barlow SC'; src: url('../fonts/barlow-semi-condensed-latin-600-normal.woff2') format('woff2'); font-weight: 600; font-display: swap; }
+@font-face { font-family: 'Barlow SC'; src: url('../fonts/barlow-semi-condensed-latin-700-normal.woff2') format('woff2'); font-weight: 700; font-display: swap; }
+@font-face { font-family: 'Barlow C'; src: url('../fonts/barlow-condensed-latin-600-normal.woff2') format('woff2'); font-weight: 600; font-display: swap; }
+
+/* Farben und Schriften des ganzen Spiels. Hier anpassen. */
+:root {
+  --night: #050920;
+  --stage: #0c1a52;
+  --panel: #0a1440;
+  --beam: #3f74ff;
+  --line: #b4c6ff;
+  --ink: #f1f4ff;
+  --dim: #a3b3e8;
+  --amber: #ffae1f;
+  --amber-deep: #e07a00;
+  --green: #2fc46c;
+  --green-deep: #0f8a45;
+  --red: #ff6b7a;
+  --text: 'Barlow SC', 'Arial Narrow', system-ui, sans-serif;
+  --display: 'Barlow C', 'Arial Narrow', system-ui, sans-serif;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; margin: 0; }
+html { height: 100%; background: var(--night); -webkit-text-size-adjust: 100%; }
+body { min-height: 100%; color: var(--ink); font: 500 1.0625rem/1.45 var(--text); }
+button, input, select, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; }
+button:disabled { cursor: default; }
+a { color: var(--line); }
+h1, h2, h3 { font-family: var(--display); font-weight: 600; line-height: 1.05; text-wrap: balance; }
+:focus-visible { outline: 3px solid var(--amber); outline-offset: 3px; }
+.num { font-variant-numeric: tabular-nums; }
+[hidden] { display: none !important; }
+
+/* Bühnenlicht: zwei Scheinwerferkegel von oben */
+.stage-light::before {
+  content: ''; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+  background:
+    conic-gradient(from 158deg at 18% -12%, transparent 0deg, rgb(63 116 255 / .34) 9deg, transparent 20deg),
+    conic-gradient(from 182deg at 82% -12%, transparent 0deg, rgb(63 116 255 / .34) 11deg, transparent 20deg),
+    radial-gradient(ellipse 80% 60% at 50% 112%, rgb(63 116 255 / .42), transparent 70%),
+    linear-gradient(var(--night), var(--stage));
+}
+
+/* Das Sechskant-Feld: Antworten, Knöpfe, Punktestände */
+.lozenge {
+  --cut: 1.1em; --edge: 2px;
+  --rim: linear-gradient(#dfe7ff, #6f8be0 50%, #dfe7ff);
+  --fill: linear-gradient(#152a78, #070e33 55%, #10205f);
+  display: block; border: 0; padding: var(--edge); text-align: left; color: var(--ink);
+  background: var(--rim);
+  clip-path: polygon(var(--cut) 0, calc(100% - var(--cut)) 0, 100% 50%, calc(100% - var(--cut)) 100%, var(--cut) 100%, 0 50%);
+}
+.lozenge-in {
+  display: flex; align-items: center; gap: .6em; width: 100%; height: 100%; padding: .5em 1.5em;
+  background: var(--fill);
+  clip-path: polygon(var(--cut) 0, calc(100% - var(--cut)) 0, 100% 50%, calc(100% - var(--cut)) 100%, var(--cut) 100%, 0 50%);
+}
+.lozenge .letter { color: var(--amber); font-weight: 700; flex: none; }
+.lozenge .answer-text { flex: 1; min-width: 0; overflow-wrap: anywhere; hyphens: auto; line-height: 1.15; }
+.lozenge.is-selected { --fill: linear-gradient(#ffc04d, var(--amber-deep)); --rim: linear-gradient(#fff1d1, #ffc04d); color: #1c0f00; }
+.lozenge.is-selected .letter { color: #1c0f00; }
+.lozenge.is-correct { --fill: linear-gradient(#35d277, var(--green-deep)); --rim: linear-gradient(#d8ffe7, #35d277); color: #00210e; }
+.lozenge.is-correct .letter { color: #00210e; }
+.lozenge.is-wrong:not(.is-selected) { --fill: #0a1440; --rim: #35488f; color: #8fa0d8; }
+.lozenge.is-wrong:not(.is-selected) .letter { color: #8fa0d8; }
+
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: .5em;
+  min-height: 2.75rem; padding: .45em 1.2em; border: 1.5px solid rgb(180 198 255 / .5); border-radius: .4rem;
+  background: rgb(10 20 64 / .7); font-weight: 600; text-decoration: none; color: var(--ink);
+}
+.btn:hover:not(:disabled) { border-color: var(--line); background: #16297a; }
+.btn:disabled { opacity: .45; }
+.btn-main { background: var(--amber); border-color: var(--amber); color: #1c0f00; font-weight: 700; }
+.btn-main:hover:not(:disabled) { background: #ffc252; border-color: #ffc252; }
+.btn-danger { color: var(--red); border-color: rgb(255 107 122 / .5); }
+
+.field { display: grid; gap: .35rem; }
+.field > span, .field > label { font-weight: 600; color: var(--dim); }
+input[type=text], input[type=number], select, textarea {
+  width: 100%; min-height: 2.75rem; padding: .5rem .75rem; border: 1.5px solid rgb(180 198 255 / .4); border-radius: .4rem;
+  background: rgb(5 9 32 / .75);
+}
+input:focus, select:focus, textarea:focus { border-color: var(--amber); outline: none; }
+::placeholder { color: #7c8cc4; }
+.error { color: var(--red); font-weight: 600; }
+.dim { color: var(--dim); }
+
+@media (prefers-reduced-motion: reduce) { *, *::before { animation-duration: .01ms !important; animation-delay: 0s !important; transition-duration: .01ms !important; } }

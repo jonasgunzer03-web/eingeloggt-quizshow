@@ -1,0 +1,33 @@
+#app { width: min(56rem, 100%); margin: 0 auto; padding: 1.5rem 1.1rem 6rem; display: grid; gap: 1.6rem; }
+h1 { font-size: clamp(2.2rem, 7vw, 3.4rem); }
+h2 { font-size: 1.6rem; }
+.row { display: flex; flex-wrap: wrap; gap: .6rem; align-items: center; }
+.spread { justify-content: space-between; }
+.top { position: sticky; top: 0; z-index: 2; padding: .7rem 0; background: rgb(5 9 32 / .92); border-bottom: 1.5px solid rgb(180 198 255 / .25); }
+.saved { color: var(--dim); font-weight: 600; }
+.list { display: grid; gap: .7rem; padding: 0; list-style: none; }
+.list li, .card { border: 1.5px solid rgb(180 198 255 / .28); border-radius: .5rem; background: rgb(10 20 64 / .75); }
+.list li { padding: .9rem 1.1rem; display: flex; flex-wrap: wrap; gap: .7rem; align-items: center; }
+.list .grow { flex: 1 1 14rem; }
+.list strong { display: block; font-size: 1.2rem; font-weight: 700; overflow-wrap: anywhere; }
+.quiz-fields { display: grid; grid-template-columns: 1fr 11rem; gap: 1rem; }
+.card { padding: 1.1rem; display: grid; gap: 1rem; }
+.card-body { display: grid; grid-template-columns: 1fr 13rem; gap: 1.1rem; align-items: start; }
+.card textarea { min-height: 5rem; resize: vertical; }
+.photo-field { display: grid; gap: .5rem; }
+.photo-field img { width: 100%; max-height: 10rem; object-fit: contain; border-radius: .4rem; background: #000; }
+.drop { display: grid; place-items: center; text-align: center; min-height: 7.4rem; padding: .8rem; border: 2px dashed rgb(180 198 255 / .45); border-radius: .5rem; color: var(--dim); font-weight: 600; cursor: pointer; }
+.drop:hover, .drop.is-over, .drop:focus-within { border-color: var(--amber); color: var(--ink); }
+.drop input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.answer-fields { border: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: .6rem .9rem; }
+.answer-fields legend { font-weight: 600; color: var(--dim); margin-bottom: .4rem; }
+.answer-field { display: flex; align-items: center; gap: .55rem; }
+.answer-field input[type=radio] { width: 1.5rem; height: 1.5rem; flex: none; accent-color: var(--green); }
+.answer-field .letter { color: var(--amber); font-weight: 700; }
+.answer-field:has(:checked) input[type=text] { border-color: var(--green); }
+.problems { color: #ffc27a; font-weight: 600; padding-left: 1.1rem; }
+.problems:empty { display: none; }
+.small { width: 8.5rem; }
+.btn-sm { min-height: 2.4rem; padding: .25em .8em; }
+.hint { color: var(--dim); max-width: 62ch; }
+@media (max-width: 44rem) { .quiz-fields, .card-body, .answer-fields { grid-template-columns: 1fr; } }

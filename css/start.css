@@ -1,0 +1,11 @@
+body { display: grid; place-items: center; padding: 1.5rem; }
+main { width: min(40rem, 100%); display: grid; gap: 2.25rem; }
+h1 { font-size: clamp(4rem, 19vw, 9rem); line-height: .85; margin-left: -.03em; }
+.lead { font-size: 1.25rem; color: var(--dim); max-width: 30ch; margin-top: 2rem; }
+nav { display: grid; gap: .8rem; }
+nav .lozenge { font-size: 1.3rem; text-decoration: none; --cut: 1.3em; }
+nav .lozenge-in { min-height: 4.2rem; }
+nav strong { display: block; font-weight: 700; }
+nav small { display: block; font-size: .95rem; color: var(--dim); }
+nav .lozenge:hover, nav .lozenge:focus-visible { --fill: linear-gradient(#ffc04d, var(--amber-deep)); --rim: linear-gradient(#fff1d1, #ffc04d); color: #1c0f00; }
+nav .lozenge:is(:hover, :focus-visible) :is(.letter, small) { color: #1c0f00; }

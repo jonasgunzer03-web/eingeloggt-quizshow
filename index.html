@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#050920">
+<title>Eingeloggt, die Quizshow</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M8 4h16l8 12-8 12H8L0 16z' fill='%23ffae1f'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/start.css">
+</head>
+<body class="stage-light">
+<main>
+  <header>
+    <h1>Einge&shy;loggt</h1>
+    <p class="lead">Die Quizshow für alle im Raum. Fragen laufen vorne, geantwortet wird am Handy.</p>
+  </header>
+  <nav aria-label="Hauptmenü">
+    <a class="lozenge" href="play.html"><span class="lozenge-in"><span class="letter">A</span><span><strong>Mitspielen</strong><small>Code eingeben und einloggen</small></span></span></a>
+    <a class="lozenge" href="host.html"><span class="lozenge-in"><span class="letter">B</span><span><strong>Quiz hosten</strong><small>Auf Laptop, Fernseher oder Beamer</small></span></span></a>
+    <a class="lozenge" href="editor.html"><span class="lozenge-in"><span class="letter">C</span><span><strong>Quiz bearbeiten</strong><small>Eigene Fragen und Fotos</small></span></span></a>
+  </nav>
+</main>
+<script>
+if (location.protocol === 'file:') document.body.innerHTML = '<p style="padding:2rem;max-width:40rem">Das Spiel läuft nur über eine Webadresse, nicht per Doppelklick auf die Datei. Wie es geht, steht in der README unter „Lokal ausprobieren“.</p>';
+</script>
+</body>
+</html>

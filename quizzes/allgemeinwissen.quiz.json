@@ -1,0 +1,151 @@
+{
+  "format": "eingeloggt-quiz",
+  "version": 1,
+  "quiz": {
+    "id": "demo",
+    "title": "Allgemeinwissen zum Warmwerden",
+    "timeLimit": 30,
+    "questions": [
+      {
+        "id": "demo-1",
+        "type": "choice",
+        "text": "Welche Farbe entsteht, wenn man Blau und Gelb mischt?",
+        "image": null,
+        "timeLimit": null,
+        "answers": [
+          "Orange",
+          "Grün",
+          "Violett",
+          "Braun"
+        ],
+        "correct": 1
+      },
+      {
+        "id": "demo-2",
+        "type": "choice",
+        "text": "Wie viele Minuten dauert ein reguläres Fußballspiel ohne Nachspielzeit?",
+        "image": null,
+        "timeLimit": null,
+        "answers": [
+          "60",
+          "80",
+          "90",
+          "120"
+        ],
+        "correct": 2
+      },
+      {
+        "id": "demo-3",
+        "type": "choice",
+        "text": "Welcher Planet ist der größte in unserem Sonnensystem?",
+        "image": null,
+        "timeLimit": null,
+        "answers": [
+          "Saturn",
+          "Neptun",
+          "Erde",
+          "Jupiter"
+        ],
+        "correct": 3
+      },
+      {
+        "id": "demo-4",
+        "type": "choice",
+        "text": "Zu welchem Land gehört diese Flagge?",
+        "image": "quizzes/bilder/flagge.svg",
+        "timeLimit": null,
+        "answers": [
+          "Estland",
+          "Finnland",
+          "Lettland",
+          "Slowenien"
+        ],
+        "correct": 0
+      },
+      {
+        "id": "demo-5",
+        "type": "choice",
+        "text": "Welcher Fluss fließt durch Wien, Budapest und Belgrad?",
+        "image": null,
+        "timeLimit": null,
+        "answers": [
+          "Rhein",
+          "Donau",
+          "Elbe",
+          "Moldau"
+        ],
+        "correct": 1
+      },
+      {
+        "id": "demo-6",
+        "type": "choice",
+        "text": "Wer schrieb „Die Verwandlung“?",
+        "image": null,
+        "timeLimit": null,
+        "answers": [
+          "Thomas Mann",
+          "Hermann Hesse",
+          "Franz Kafka",
+          "Bertolt Brecht"
+        ],
+        "correct": 2
+      },
+      {
+        "id": "demo-7",
+        "type": "choice",
+        "text": "Welches chemische Element hat das Symbol Fe?",
+        "image": null,
+        "timeLimit": null,
+        "answers": [
+          "Fluor",
+          "Eisen",
+          "Francium",
+          "Fermium"
+        ],
+        "correct": 1
+      },
+      {
+        "id": "demo-8",
+        "type": "choice",
+        "text": "In welchem Jahr landeten zum ersten Mal Menschen auf dem Mond?",
+        "image": null,
+        "timeLimit": null,
+        "answers": [
+          "1959",
+          "1965",
+          "1972",
+          "1969"
+        ],
+        "correct": 3
+      },
+      {
+        "id": "demo-9",
+        "type": "choice",
+        "text": "Wie viele Knochen hat ein erwachsener Mensch normalerweise?",
+        "image": null,
+        "timeLimit": null,
+        "answers": [
+          "206",
+          "148",
+          "312",
+          "264"
+        ],
+        "correct": 0
+      },
+      {
+        "id": "demo-10",
+        "type": "choice",
+        "text": "Welcher See ist der tiefste der Welt?",
+        "image": null,
+        "timeLimit": null,
+        "answers": [
+          "Tanganjikasee",
+          "Kaspisches Meer",
+          "Baikalsee",
+          "Oberer See"
+        ],
+        "correct": 2
+      }
+    ]
+  }
+}
